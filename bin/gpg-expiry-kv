@@ -1,0 +1,8 @@
+#!/bin/sh
+set -eu
+trap 'exit 0' PIPE
+sock="${1:-/run/gpg-status.sock}"
+socat - "UNIX-CONNECT:$sock" | awk -F':' '
+  $1 == "pub" {
+    printf "key=%s expires=%s\n", $5, ($7 ? $7 : "never")
+  }'
