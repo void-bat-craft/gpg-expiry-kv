@@ -1,0 +1,1 @@
+Polls GPG key metadata over a Unix socket to output key=value expiry pairs and exit cleanly on SIGPIPE.
